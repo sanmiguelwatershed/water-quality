@@ -77,6 +77,21 @@ Spatial data:
 ## Methods
 
 ### Compiling results
+- **Parameters charted:**
+  - *Metals*, dissolved and total recoverable: zinc, cadmium, copper, lead, iron, manganese, arsenic, selenium, uranium, aluminum, chromium, mercury, molybdenum, nickel, silver.
+  - *Nutrients*: nitrate, nitrite, ammonia, total nitrogen, total phosphorus, total inorganic nitrogen.
+  - *Physical*: pH, dissolved oxygen, temperature, conductance, flow, hardness, alkalinity, total dissolved and suspended solids, turbidity.
+  - *Biological*: E. coli and coliforms.
+  - *General chemistry*: calcium, magnesium, sodium, potassium, chloride, fluoride, boron.
+  - *Not charted*: other characteristics in the database, such as lab sample temperature, air temperature, gage height, and percent oxygen saturation.
+- **Name variants merged:**
+  - "Phosphorus" → total phosphorus. Values reported as PO₄ are converted to P (×0.326).
+  - "Oxygen" (USGS, mg/L) → dissolved oxygen.
+  - "TSS" → total suspended solids. Sediment values in mg/kg are excluded.
+  - "Inorganic nitrogen (NO2, NO3, & NH3)" → total inorganic nitrogen.
+- **Unit conversions:**
+  - Calcium, magnesium, sodium, potassium, and boron are converted to mg/L. Calcium reported "as CaCO₃" is excluded.
+  - Turbidity in older Jackson units (JTU) is excluded, since it isn't comparable to NTU.
 - Each record keeps its original organization, method, fraction (dissolved / total recoverable), and source file.
 - **Units are normalized at build time:** °F to °C; total phosphorus µg/L to mg/L; consistent metal units.
 - **Implausible values are excluded from charts**, e.g. stream temperatures above 40 °C or below −1 °C (°F and °C values mislabeled as each other).
@@ -136,6 +151,9 @@ Standards for surface water sites come from each segment's table in **Regulation
 - **"WS" entries** for iron, manganese, and sulfate use the Reg 31 values (300 µg/L, 50 µg/L, 250 mg/L dissolved). Per §35.6(2)(b), these apply where water supply is an actual use; the dashboard applies them to every water supply segment.
 - **Uranium** on water supply segments: 16.8 µg/L, the health-based end of the 16.8–30 µg/L standard in §35.5(3).
 - **Where a cell lists two values** (e.g. manganese chronic "TVS/WS"), both are stored and charts show the stricter one.
+- **Chromium:** results are total chromium (all valence states). Per Reg 31 Table III footnote 5, dissolved chromium is compared with the chromium VI standards and total recoverable chromium with the chromium III (total recoverable) table values.
+- **Aluminum** has no numeric standard in the San Miguel segment tables, so it is shown as data only.
+- **Mercury:** the 0.01 µg/L total recoverable chronic standard (protecting against buildup in fish) is below typical lab reporting limits (~0.2 µg/L). Most mercury results are therefore non-detects plotted above the standard line.
 - **Idarado Record of Decision zinc target** (150 µg/L dissolved; State of Colorado v. Idarado Mining Co., 1987) is shown separately for segments 3a and 3b.
 - Total phosphorus, total nitrogen, and chlorophyll *a* are not flagged. EPA ecoregional reference conditions are shown as context only.
 
@@ -160,6 +178,7 @@ The TVS is calculated at that hardness and the result is flagged if it exceeds i
 DO standards are minimums. The year-round chronic minimum is flagged. The 7.0 mg/L spawning minimum is shown for reference but not flagged, because spawning periods are not known for each site.
 
 ### Charts
+- **Year ranges and the start-screen counts** (sites, years, measurements) are computed from the data when the page loads.
 - **Site View** draws each standard as a dashed line, with a legend explaining each line type (acute, chronic, spawning minimum, drinking-water screening level, Reg 85 limits, Idarado ROD target, pH range). Shaded bands show attaining, chronic exceedance, and acute exceedance zones.
 - **Only the binding (strictest) value is drawn** for each standard type. The standards panel lists every standard that applies.
 - **Parameter View** draws a standard line when every selected site's segment has the same standard for that parameter. Where segments differ, the lines are omitted and the view lists which parameters are affected.

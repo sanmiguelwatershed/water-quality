@@ -319,7 +319,7 @@ a.rl:hover{opacity:.7}
     <div id="ph">
       <div class="phi">🗺️</div>
       <p>Click a site on the map to view its water quality data.</p>
-      <small>422 monitoring sites &nbsp;·&nbsp; 1909–2025 &nbsp;·&nbsp; 85,000+ measurements</small>
+      <small id="ph-stats"></small>
     </div>
     <div id="sc">
       <div id="sh">
@@ -747,6 +747,17 @@ const SEG_NAMES={
 fetch('app_data.json?v='+Date.now()).then(r=>r.json()).then(data=>{
   D=data;
   document.getElementById('ld').style.display='none';
+  // Headline counts and year-input limits come from the data, so they stay current after rebuilds
+  let yMin=9999, yMax=0, nRec=0;
+  Object.values(D.chart).forEach(ps=>Object.values(ps).forEach(recs=>recs.forEach(r=>{
+    nRec++; const y=+r.d.slice(0,4); if(y<yMin) yMin=y; if(y>yMax) yMax=y;
+  })));
+  document.getElementById('ph-stats').innerHTML=`${D.sites.length.toLocaleString()} monitoring sites &nbsp;·&nbsp; ${yMin}–${yMax} &nbsp;·&nbsp; ${nRec.toLocaleString()} measurements`;
+  ['s-yr-from','s-yr-to','pv-yf','pv-yt','lp-yf','lp-yt'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.min=yMin; el.max=yMax;
+  });
+  ['s-yr-to','pv-yt','lp-yt'].forEach(id=>{const el=document.getElementById(id); if(el) el.value=yMax;});
   // Default site-view year range to last 30 years
   const curYr=new Date().getFullYear();
   const yrFromEl=document.getElementById('s-yr-from');
