@@ -155,7 +155,15 @@ Standards for surface water sites come from each segment's table in **Regulation
 - **Mercury exception:** the 0.01 µg/L total recoverable chronic standard is kept as the standard of record but is not charted or flagged. It protects against mercury buildup in fish and is below typical lab reporting limits (~0.2 µg/L). Charts and flags use 2 µg/L instead: the EPA drinking water MCL and Reg 31 water supply standard.
 - **Aluminum** appears in none of the Reg 35 segment tables for the Gunnison and Lower Dolores basins, so it has no adopted standard here and is shown as data only.
 - **Idarado Record of Decision zinc target** (150 µg/L dissolved; State of Colorado v. Idarado Mining Co., 1987) is shown separately for segments 3a and 3b.
-- Total phosphorus, total nitrogen, and chlorophyll *a* are not flagged. EPA ecoregional reference conditions are shown as context only.
+- **Nutrients:** Reg 35 "TVS" for phosphorus and nitrogen resolves to Reg 31 §31.17. Total phosphorus is 0.110 mg/L in cold streams and 0.170 mg/L in warm streams (annual median), and 0.021/0.047 mg/L in cold/warm lakes (summer July–September average). Total nitrogen is adopted only on lake segments here (0.38/0.67 mg/L). A sample is flagged when the site's 12-month median (or that summer's lake average) exceeds the standard; non-detects count as below every detection. Where Reg 35 marks phosphorus "TVS*", the standard applies only above the facilities listed at §35.5(4); this is noted but not mapped. Chlorophyll *a* is not evaluated.
+- **Ammonia:** acute and chronic table values (Reg 31 Table II) are calculated for each sample from same-day pH and temperature at the site. Cold-water segments use the salmonid and early-life-stage equations; warm-water segments use early-life-stage values April–August only. Samples without same-day pH and temperature are not evaluated.
+
+### Parameters without a standard
+- **Standard applies to the other fraction:** e.g. total recoverable zinc, where aquatic life standards are on dissolved zinc. The chart says which fraction has the standard and draws no line.
+- **Recognized benchmark, no adopted standard:** drawn as a gray "reference, not adopted" line and never flagged.
+  - Aluminum (total recoverable): Reg 31 Table III chronic equation, at segment median hardness.
+  - On water supply segments only: nitrate + nitrite at 10 mg/L (Reg 31 Table II fn 4), fluoride at 2 mg/L (Reg 31 Table II), and total dissolved solids at 500 mg/L (EPA secondary drinking water standard).
+- **Descriptive measurements:** alkalinity, hardness, conductance, calcium, magnesium, sodium, potassium, flow, suspended solids, and turbidity are shown as data only.
 
 ### Hardness-based (TVS) exceedances
 For each metal result, hardness is taken from the first available of:
@@ -270,6 +278,5 @@ python3 scripts/shp_to_kmz.py path/to/layer.zip
 - **5 CCR 1002-93 (Regulation 93):** Colorado's Section 303(d) List of Impaired Waters.
 - **Record of Decision, Idarado Mining and Milling Complex:** State of Colorado v. Idarado Mining Co., Civil Action 83-C-2385, March 1987.
 - **USGS TWRI Book 3, Chapter A8:** Discharge Measurements at Gaging Stations.
-- **EPA ecoregional nutrient criteria:** EPA 822-B-00-015 and 822-B-00-016 (December 2000).
 
 Colorado regulations are published by the Colorado Secretary of State: https://www.coloradosos.gov/CCR/

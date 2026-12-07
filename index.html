@@ -532,7 +532,8 @@ a.rl:hover{opacity:.7}
     <p>Every site is matched to a Regulation 35 segment. The standards shown for that site are transcribed directly from that segment's table in Regulation 35, Appendix 35-1 (edition effective 12/31/2024). The segment's use classifications (Aquatic Life class, Recreation, Agriculture, Water Supply) determine which values appear in its table.</p>
     <div class="co co-blue">
       Per Reg 35 §35.6(1), each segment table lists <strong>only the most stringent standard</strong> for each parameter, so that is the value used here. Regulation 31 is used only to resolve "TVS" entries into numbers (Table III equations).<br><br>
-      Where a table cell lists two values (e.g. Manganese chronic "TVS/WS"), both are stored and the stricter one is drawn on charts. Values marked "WS" (iron 300 µg/L, manganese 50 µg/L, sulfate 250 mg/L dissolved) apply where water supply is an actual use, per §35.6(2)(b).
+      Where a table cell lists two values (e.g. Manganese chronic "TVS/WS"), both are stored and the stricter one is drawn on charts.<br><br>
+      <strong>Parameters without a standard on a segment:</strong> if the standard applies to the other fraction (e.g. dissolved rather than total zinc), the chart says so. If a recognized benchmark exists, it is drawn as a gray reference line and never flagged. Descriptive measurements (alkalinity, hardness, conductance, major ions, flow, suspended solids, turbidity) are shown as data only. Values marked "WS" (iron 300 µg/L, manganese 50 µg/L, sulfate 250 mg/L dissolved) apply where water supply is an actual use, per §35.6(2)(b).
     </div>
   </div>
   </details>
@@ -622,20 +623,19 @@ a.rl:hover{opacity:.7}
   </details>
 
   <details class="gs">
-    <summary><h3>Nutrient Standards and EPA Reference Criteria</h3></summary>
+    <summary><h3>Nutrients and Ammonia</h3></summary>
     <div class="gs-body">
-    <p><strong>Nitrate, Nitrite, and Ammonia</strong> have numeric standards in Regulation 35 and are shown with enforceable threshold lines.</p>
-    <p><strong>Total Nitrogen and Total Phosphorus</strong> do not have numeric standards in Regulation 35 — only a narrative standard applies in Colorado. This dashboard displays EPA 304(a) recommended reference condition criteria as context:</p>
-    <div class="co co-green">
-      <strong>These are not enforceable standards.</strong> They represent the 25th percentile of minimally impacted reference streams in each ecoregion — a benchmark for what clean conditions look like, not a regulatory threshold. Reference lines are labeled "EPA Reference Condition" in charts.
-    </div>
-    <p>The San Miguel watershed spans two EPA Aggregate Nutrient Ecoregions (based on EPA 822-B-00-015 and 822-B-00-016, December 2000):</p>
+    <p><strong>Total phosphorus</strong> has an adopted standard on most San Miguel segments (listed as "TVS" in Reg 35, using the values in Reg 31 §31.17):</p>
     <ul>
-      <li><strong>Upper watershed — Ecoregion II (Western Forested Mountains / Southern Rockies):</strong> TP reference = 10 µg/L; TN reference = 0.12 mg/L. Segments COGUSM01–09, 14, 19, 20.</li>
-      <li><strong>Lower watershed — Ecoregion III (Xeric West / Colorado Plateaus):</strong> TP reference = 21.88 µg/L; TN reference = 0.38 mg/L. Segments COGUSM10–12, COGULD.</li>
+      <li>Cold-water streams: 0.110 mg/L; warm-water streams: 0.170 mg/L, as an <strong>annual median</strong>.</li>
+      <li>Cold lakes and reservoirs: 0.021 mg/L (warm: 0.047), as a <strong>summer (July–September) average</strong>.</li>
     </ul>
-    <p><a class="rl" href="https://www.epa.gov/nutrientpollution/ecoregional-nutrient-criteria-rivers-and-streams" target="_blank">→ EPA Ecoregional Nutrient Criteria</a></p>
-  </div>
+    <p><strong>Total nitrogen</strong> has an adopted standard only on lake segments (0.38 mg/L cold, 0.67 mg/L warm). Under Reg 31, stream nitrogen standards are not adopted before 2027.</p>
+    <div class="co co-blue">
+      Because these are annual medians or summer averages, a single high sample is not an exceedance. A sample is highlighted when the median of all samples at that site over the preceding 12 months (or that summer's average, for lakes) is above the standard. Non-detects count as below every detected value. On a few segments the phosphorus standard applies only above specific wastewater facilities (Reg 35 §35.5(4)); this is noted in the standards panel.
+    </div>
+    <p><strong>Ammonia</strong> standards depend on the water's pH and temperature, because ammonia is more toxic in warm, alkaline water. The dashboard calculates the acute and chronic standard for each sample from pH and temperature measured at the same site on the same day (Reg 31 Table II). Cold-water segments use the values for trout and fish early life stages; warm-water segments use early-life-stage values from April through August. Samples without same-day pH and temperature are not evaluated. Hovering a point shows its standard.</p>
+    <p><strong>Nitrate and nitrite</strong> have fixed standards in Regulation 35 (e.g. nitrate 10 mg/L on water supply segments).</p>
   </details>
 
   <details class="gs">
@@ -646,7 +646,7 @@ a.rl:hover{opacity:.7}
       <span class="tg tg-c">CHRONIC</span><span>Long-term average (typically 30-day). Protects against sublethal and reproductive effects.</span>
       <span class="tg tg-cd">ROD TARGET</span><span>Idarado Record of Decision (ROD) compliance target for zinc — separate from state regulatory standards.</span>
       <span class="tg tg-ws">SPAWNING</span><span>Dissolved oxygen minimum (7.0 mg/L) that applies during cold-water fish spawning periods. Shown for reference; not used for exceedance flags.</span>
-      <span class="tg tg-epa">EPA REFERENCE</span><span>EPA 304(a) recommended reference condition for nutrients. Not an enforceable standard.</span>
+      <span class="tg">REFERENCE · NOT ADOPTED</span><span>A recognized benchmark for a parameter with no adopted standard on that segment, drawn as a gray line for context and never flagged. Used for aluminum (Reg 31 aquatic life equation), and on water supply segments for nitrate + nitrite (10 mg/L), fluoride (2 mg/L), and total dissolved solids (500 mg/L, EPA taste guideline).</span>
       <span class="tg tg-tmdl">303(d)/TMDL</span><span>Segment listing status under Regulation 93, shown in each site's header. <strong>303(d) impaired</strong>: not attaining the standard; a cleanup plan (TMDL) is needed. <strong>TMDL in place</strong>: impaired, with an approved cleanup plan. <strong>Monitoring &amp; Evaluation</strong>: possible non-attainment, but the data aren't conclusive — not an impairment listing.</span>
     </div>
   </div>
@@ -1058,7 +1058,10 @@ function renderSite(){
   const isMin=MIN_DIRECTION.has(param);
   const stds=bindingStds(rawStds.filter(s=>(s.type==='consent_decree'||s.type==='consent_decree_context')?idaradoSeg:true),isMin);
   const reg85=stds.some(s=>s.type.startsWith('reg85'));
-  const seasonal=stds.some(s=>s.season)||reg85;
+  const statStd=stds.find(s=>s.stat);               // nutrients: annual median / summer average
+  const isNH3=param==='Ammonia (Total)';             // per-sample standard from pH and temperature
+  // Standards that vary by season, sample, or rolling statistic can't be shown as fixed bands — color the dots instead
+  const seasonal=stds.some(s=>s.season)||reg85||!!statStd||isNH3;
   const isHardness=D.param_config[param]?.hardness_based||false;
   const orgMap={};
   recs.forEach(r=>{if(!orgMap[r.o])orgMap[r.o]=[];orgMap[r.o].push(r);});
@@ -1091,8 +1094,9 @@ function renderSite(){
   if(hasAmber) legParts.push(`<span class="lgi"><span class="lg-zone" style="background:rgba(245,158,11,0.55)"></span>${isMin?'Below acute std':stds.some(x=>x.screen&&x.type==='chronic')?'Above screening level':'Chronic exceedance'}</span>`);
   if(hasRed)   legParts.push(`<span class="lgi"><span class="lg-zone" style="background:rgba(220,38,38,0.40)"></span>${isMin?'Below chronic std':'Acute exceedance'}</span>`);
   if(seasonal){
-    legParts.push(`<span class="lgi"><span class="lg-dot" style="background:${EX_COL.chronic}"></span>${reg85?'12-month median above limit':'Chronic exceedance (in season)'}</span>`);
-    legParts.push(`<span class="lgi"><span class="lg-dot" style="background:${EX_COL.acute}"></span>${reg85?'12-month 95th percentile above limit':'Acute exceedance (in season)'}</span>`);
+    const chronLbl=reg85?'12-month median above limit':statStd?(statStd.stat.startsWith('summer')?'Summer average above standard':'12-month median above standard'):isNH3?'Above chronic standard for that sample\'s pH and temperature':'Chronic exceedance (in season)';
+    legParts.push(`<span class="lgi"><span class="lg-dot" style="background:${EX_COL.chronic}"></span>${chronLbl}</span>`);
+    if(!statStd) legParts.push(`<span class="lgi"><span class="lg-dot" style="background:${EX_COL.acute}"></span>${reg85?'12-month 95th percentile above limit':isNH3?'Above acute standard for that sample\'s pH and temperature':'Acute exceedance (in season)'}</span>`);
   }
   legParts.push(stdLineLegend(stds,param));
   // Data-source (org) entries — uniform dot color since zones handle status
@@ -1112,7 +1116,7 @@ function renderSite(){
     const nondetects=pts.filter(r=>r.nd);
     if(normals.length) datasets.push({
       label:D.org_labels[org]||org,
-      data:normals.map(r=>({x:r.d,y:r.v,h:r.h_src,est:r.est})),
+      data:normals.map(r=>({x:r.d,y:r.v,h:r.h_src,est:r.est,sa:r.std_a,sc:r.std_c})),
       borderColor:DOT_COL,
       backgroundColor:seasonal?normals.map(r=>r.ex_acute?EX_COL.acute:r.ex_chronic?EX_COL.chronic:DOT_COL):DOT_COL,
       pointRadius:PT_R,pointHoverRadius:PT_H,
@@ -1140,7 +1144,8 @@ function renderSite(){
         tooltip:{callbacks:{label:c=>{
           const d=c.raw;
           const hNote=d.h?` [H src: ${d.h}]`:'';
-          return `${c.dataset.label}: ${ptText(d,unit)} (${d.x})${hNote}`;
+          const nh3=d.sc!=null?` — standard for this sample: chronic ${d.sc}, acute ${d.sa} ${unit}`:'';
+          return `${c.dataset.label}: ${ptText(d,unit)} (${d.x})${hNote}${nh3}`;
         }}}
       },
       scales:{
@@ -1152,6 +1157,10 @@ function renderSite(){
   const hn=document.getElementById('hn');
   if(selSite.cls==='mine_discharge'||selSite.cls==='groundwater'){
     hn.textContent=`This is a ${selSite.cls==='groundwater'?'spring / groundwater':'mine discharge'} site, not a stream or lake, so Reg 35 surface water standards are not applied.`;
+  } else if(isNH3){
+    hn.textContent='Ammonia standards depend on the water\'s pH and temperature, so they are calculated for each sample from same-day pH and temperature at this site (Reg 31 Table II). Samples without both are not evaluated. Hover a point to see its standard.';
+  } else if(!rawStds.some(s=>s.type!=='record')&&otherFractionStd(param,stdKey)){
+    hn.textContent=`No standard applies to this fraction. The standard for this metal applies to ${otherFractionStd(param,stdKey)} — select that parameter to compare.`;
   } else if(isHardness){
     const medH=stds.find(s=>s.hardness_used)?.hardness_used;
     hn.textContent=medH?`TVS line calculated at segment median hardness ${medH} mg/L CaCO₃. Individual exceedance flags use same-day or nearby hardness where available.`:'Hardness-based standard (TVS). Exceedance flags use measured hardness where available.';
@@ -1162,6 +1171,14 @@ function renderSite(){
 // Tooltip text: non-detects are plotted at the reporting limit; J-flagged results are lab estimates
 const ptText=(d,unit)=>d.nd?(d.y!=null&&d.y>0?`not detected (< ${d.y} ${unit} reporting limit)`:'not detected (limit not reported)')
   :`${d.y} ${unit}${d.est?' — estimated, below reporting limit':''}`;
+// If a parameter has no standard but its other fraction does (e.g. total vs dissolved zinc), name that fraction
+function otherFractionStd(param,stdKey){
+  const m=param.match(/^(.*) \((Dissolved|Total Recoverable|Total)\)$/); if(!m) return null;
+  const segStds=D.standards[stdKey]||{};
+  const other=['Dissolved','Total Recoverable','Total'].filter(f=>f!==m[2]).map(f=>`${m[1]} (${f})`)
+    .find(k=>(segStds[k]||[]).some(s=>s.type==='acute'||s.type==='chronic'));
+  return other?other.toLowerCase().replace(/^(.*) \((.*)\)$/,'$2 $1'):null;
+}
 const STD_STYLES={
   'acute':          {col:'#dc2626',dash:[6,3]},
   'chronic':        {col:'#2563eb',dash:[5,3]},
@@ -1170,6 +1187,7 @@ const STD_STYLES={
   'epa_reference':  {col:'#16a34a',dash:[4,4]},
   'water_supply':   {col:'#059669',dash:[4,4]},
   'spawning':       {col:'#059669',dash:[2,3]},
+  'reference':      {col:'#6b7280',dash:[2,4]},
   'reg85_median':   {col:'#2563eb',dash:[5,3]},
   'screen':         {col:'#2563eb',dash:[2,4]},
   'reg85_p95':      {col:'#dc2626',dash:[6,3]},
@@ -1197,6 +1215,7 @@ function stdLineLabel(type,param){
     'acute': temp?'Acute standard — daily maximum (DM), seasonal':isMin?'Acute minimum':'Acute standard — single sample / 1-day',
     'chronic': temp?'Chronic standard — max weekly average (MWAT), seasonal':isMin?'Chronic minimum (year-round)':'Chronic standard — 30-day average',
     'spawning':'Spawning minimum — applies during fish spawning',
+    'reference':'Reference value — not an adopted standard for this segment',
     'reg85_median':'Reg 85 limit — rolling 12-month median',
     'screen':'Drinking-water screening level (EPA MCL) — not the Reg 35 standard',
     'reg85_p95':'Reg 85 limit — 12-month 95th percentile',
@@ -1210,9 +1229,11 @@ function stdLineLabel(type,param){
 
 function stdLineLegend(stds,param){
   const types=[...new Set(stds.filter(s=>s.value!=null&&!isNaN(Number(s.value))&&s.type!=='record').map(s=>s.screen?'screen':s.type))];
+  const stat=stds.find(s=>s.stat)?.stat;
   return types.map(t=>{
     const st=STD_STYLES[t]||{col:'#888',dash:[4,4]};
-    return `<span class="lgi"><svg width="24" height="8" style="flex-shrink:0;margin-right:3px"><line x1="0" y1="4" x2="24" y2="4" stroke="${st.col}" stroke-width="2" stroke-dasharray="${st.dash.join(',')}"/></svg>${stdLineLabel(t,param)}</span>`;
+    const label=t==='chronic'&&stat?`Standard — ${stat}`:stdLineLabel(t,param);
+    return `<span class="lgi"><svg width="24" height="8" style="flex-shrink:0;margin-right:3px"><line x1="0" y1="4" x2="24" y2="4" stroke="${st.col}" stroke-width="2" stroke-dasharray="${st.dash.join(',')}"/></svg>${label}</span>`;
   }).join('');
 }
 
@@ -1226,13 +1247,13 @@ function buildStdLines(stds,recs){
   const drawn=stds.filter(s=>s.value!=null&&!isNaN(Number(s.value))&&s.type!=='record');
   const typeLabelOf=s=>{
     const rangeLabel=s.bound==='lower'?'Lower bound':s.bound==='upper'?'Upper bound':'Range';
-    return s.screen?'Drinking-water screening level':({'acute':'Acute std','chronic':'Chronic std','consent_decree':'ROD target','consent_decree_context':'ROD context','epa_reference':'EPA ref','water_supply':'Water supply std','spawning':'Spawning min','reg85_median':'Reg 85 annual median','reg85_p95':'Reg 85 95th pct','range':rangeLabel}[s.type]||s.type);
+    return s.screen?'Drinking-water screening level':({'acute':'Acute std','chronic':'Chronic std','consent_decree':'ROD target','consent_decree_context':'ROD context','epa_reference':'EPA ref','water_supply':'Water supply std','spawning':'Spawning min','reference':'Reference (not adopted)','reg85_median':'Reg 85 annual median','reg85_p95':'Reg 85 95th pct','range':rangeLabel}[s.type]||s.type);
   };
   const lineStyle=s=>{const st=STD_STYLES[s.screen?'screen':s.type]||{col:'#888',dash:[4,4]};
     return {borderColor:st.col,borderWidth:1.5,borderDash:st.dash,pointRadius:0,showLine:true,tension:0,type:'line'};};
   drawn.filter(s=>!s.season).forEach(s=>{
     const frac=s.frac&&!['nan','None',''].includes(s.frac)?` (${s.frac})`:'';
-    out.push({label:`${typeLabelOf(s)}${frac}: ${s.value} ${s.unit}`,data:[{x:xMin,y:s.value},{x:xMax,y:s.value}],...lineStyle(s)});
+    out.push({label:`${typeLabelOf(s)}${frac}${s.stat?` (${s.stat})`:''}: ${+Number(s.value).toPrecision(4)} ${s.unit}`,data:[{x:xMin,y:s.value},{x:xMax,y:s.value}],...lineStyle(s)});
   });
   // Seasonal standards (temperature): one stepped line per type across all seasons
   const seasonal=drawn.filter(s=>s.season);
@@ -1271,6 +1292,7 @@ function renderStdInfo(stds,param){
     'epa_reference':'<span class="tg tg-epa">EPA REFERENCE</span>',
     'water_supply':'<span class="tg tg-ws">WATER SUPPLY</span>',
     'spawning':'<span class="tg tg-ws">SPAWNING</span>',
+    'reference':'<span class="tg">REFERENCE · NOT ADOPTED</span>',
     'reg85_median':'<span class="tg tg-c">REG 85 · 12-MO MEDIAN</span>',
     'reg85_p95':'<span class="tg tg-a">REG 85 · 12-MO 95TH PCT</span>',
     'range_lower':'<span class="tg tg-rng">LOWER BOUND</span>',
@@ -1285,7 +1307,8 @@ function renderStdInfo(stds,param){
     const reg93=s.reg93&&s.reg93!=='nan'&&s.reg93!==''?`<span class="tg tg-tmdl" title="Reg 93 impairment">303(d)</span>`:'';
     const frac=s.frac&&!['nan','None',''].includes(s.frac)?` <em>${s.frac}</em>`:'';
     const hNote=(s.is_hardness&&s.hardness_used?` <span style="font-size:10px;color:var(--muted)">[H=${s.hardness_used} mg/L]</span>`:'')
-      +(s.season?` <span style="font-size:10px;color:var(--muted)">${fmtSeason(s)}</span>`:'');
+      +(s.season?` <span style="font-size:10px;color:var(--muted)">${fmtSeason(s)}</span>`:'')
+      +(s.stat?` <span style="font-size:10px;color:var(--muted)">${s.stat}</span>`:'');
     const regNote=s.reg&&s.reg!=='nan'?`<div style="font-size:10px;color:var(--muted);margin-top:1px">${s.reg}</div>`:'';
     return `<div class="sr">
       <span class="sl" style="flex-direction:column;align-items:flex-start">${tag}${reg93}${frac}${hNote}${regNote}</span>
