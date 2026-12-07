@@ -31,12 +31,14 @@ This GitHub repository holds only what the website needs. The source data and bu
 | `scripts/build_standards.py` | Builds the `standards` sheet from Regulation 35 |
 | `scripts/build_app_data.py` | Builds `app_data.json` from the master workbook |
 | `scripts/compute_stream_distance.py` | Computes each site's river distance from the mouth |
+| `scripts/compute_facility_downstream.py` | Marks which sites are downstream of the Reg 35 §35.5(4) wastewater facilities |
 | `scripts/shp_to_kmz.py` | Utility: converts a zipped shapefile to KMZ for Google Earth |
 | `data/master_water_quality_6.xlsx` | Master database: `activities` (results), `sites`, `standards` sheets |
 | `data/` (other files) | Source exports the master was compiled from (WQX, CDSN, CDPHE, legacy WQ DBASE 2010) |
 | `gis/stream_standards_san_miguel.geojson`, `gis/lake_standards.geojson` | CDPHE stream and lake segment (assessment unit) layers |
 | `gis/` (other files) | HUC shapefiles/zips and QGIS style files |
 | `derived/stream_distances.csv` | River distance from the mouth per site (written by `compute_stream_distance.py`) |
+| `derived/below_facilities.csv` | Sites downstream of each Reg 35 §35.5(4) wastewater facility (written by `compute_facility_downstream.py`) |
 | `derived/stream_reaches.csv` | NHDPlus stream attributes (name, ReachCode, stream order) per COMID |
 | `outputs/` | Exports for partners (e.g. flow data) and `data_qaqc_log.csv` |
 | `archive/` | Superseded or unused files kept for reference (old regulation copies, raw Water Quality Portal download, statewide segmentation layer) |
@@ -155,7 +157,7 @@ Standards for surface water sites come from each segment's table in **Regulation
 - **Mercury exception:** the 0.01 µg/L total recoverable chronic standard is kept as the standard of record but is not charted or flagged. It protects against mercury buildup in fish and is below typical lab reporting limits (~0.2 µg/L). Charts and flags use 2 µg/L instead: the EPA drinking water MCL and Reg 31 water supply standard.
 - **Aluminum** appears in none of the Reg 35 segment tables for the Gunnison and Lower Dolores basins, so it has no adopted standard here and is shown as data only.
 - **Idarado Record of Decision zinc target** (150 µg/L dissolved; State of Colorado v. Idarado Mining Co., 1987) is shown separately for segments 3a and 3b.
-- **Nutrients:** Reg 35 "TVS" for phosphorus and nitrogen resolves to Reg 31 §31.17. Total phosphorus is 0.110 mg/L in cold streams and 0.170 mg/L in warm streams (annual median), and 0.021/0.047 mg/L in cold/warm lakes (summer July–September average). Total nitrogen is adopted only on lake segments here (0.38/0.67 mg/L). A sample is flagged when the site's 12-month median (or that summer's lake average) exceeds the standard; non-detects count as below every detection. Where Reg 35 marks phosphorus "TVS*", the standard applies only above the facilities listed at §35.5(4); this is noted but not mapped. Chlorophyll *a* is not evaluated.
+- **Nutrients:** Reg 35 "TVS" for phosphorus and nitrogen resolves to Reg 31 §31.17. Total phosphorus is 0.110 mg/L in cold streams and 0.170 mg/L in warm streams (annual median), and 0.021/0.047 mg/L in cold/warm lakes (summer July–September average). Total nitrogen is adopted only on lake segments here (0.38/0.67 mg/L). A sample is flagged when the site's 12-month median (or that summer's lake average) exceeds the standard; non-detects count as below every detection. Where Reg 35 marks phosphorus "TVS*" (segments 3b, 8, 12b, 12c), the standard applies only above the wastewater facilities listed at §35.5(4). Sites downstream of a listed facility are identified on the NHDPlus stream network (`scripts/compute_facility_downstream.py`) and get no nutrient standard. Each facility is located by its discharge site. Within 100 m of an outfall, where GPS error can't order sites, the site name ("upstream"/"below") decides. Last Dollar PUD (Deep Creek) has no discharge site in the data but doesn't affect any TVS* site. Chlorophyll *a* is not evaluated.
 - **Ammonia:** acute and chronic table values (Reg 31 Table II) are calculated for each sample from same-day pH and temperature at the site. Cold-water segments use the salmonid and early-life-stage equations; warm-water segments use early-life-stage values April–August only. Samples without same-day pH and temperature are not evaluated.
 
 ### Parameters without a standard
@@ -189,6 +191,7 @@ DO standards are minimums. The year-round chronic minimum is flagged. The 7.0 mg
 - **Year ranges and the start-screen counts** (sites, years, measurements) are computed from the data when the page loads.
 - **Site View** draws each standard as a dashed line, with a legend explaining each line type (acute, chronic, spawning minimum, drinking-water screening level, Reg 85 limits, Idarado ROD target, pH range). Shaded bands show attaining, chronic exceedance, and acute exceedance zones.
 - **Only the binding (strictest) value is drawn** for each standard type. The standards panel lists every standard that applies.
+- **Parameter View** colors points by site, organization, or watershed; the legend explains the colors, and site names appear in each point's tooltip rather than as a long legend.
 - **Parameter View** draws a standard line when every selected site's segment has the same standard for that parameter. Where segments differ, the lines are omitted and the view lists which parameters are affected.
 - **Hardness-based (TVS) lines** are not drawn in Parameter View, because they vary by sample; exceedance flags still use each sample's hardness.
 
@@ -254,7 +257,7 @@ python3 scripts/shp_to_kmz.py path/to/layer.zip
 
 1. **New data:** append results to the `activities` sheet (and any new sites, with coordinates, to `sites`) in `data/master_water_quality_6.xlsx`.
 2. **New regulations:** when CDPHE updates Regulation 35, replace `Water Quality Regulations/5 CCR 1002-35.pdf` and run `build_standards.py`.
-3. **Rebuild:** if sites were added, run `compute_stream_distance.py`; then run `build_app_data.py`.
+3. **Rebuild:** if sites were added, run `compute_stream_distance.py` then `compute_facility_downstream.py`; then run `build_app_data.py`.
 4. **Check locally:** run `python3 -m http.server 8000` in the folder and open http://localhost:8000.
 5. **Publish:** commit `index.html` and `app_data.json` and push to `main`. GitHub Pages redeploys automatically.
 
