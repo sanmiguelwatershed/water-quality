@@ -152,8 +152,8 @@ Standards for surface water sites come from each segment's table in **Regulation
 - **Uranium** on water supply segments: 16.8 µg/L, the health-based end of the 16.8–30 µg/L standard in §35.5(3).
 - **Where a cell lists two values** (e.g. manganese chronic "TVS/WS"), both are stored and charts show the stricter one.
 - **Chromium:** results are total chromium (all valence states). Per Reg 31 Table III footnote 5, dissolved chromium is compared with the chromium VI standards and total recoverable chromium with the chromium III (total recoverable) table values.
-- **Aluminum** has no numeric standard in the San Miguel segment tables, so it is shown as data only.
-- **Mercury:** the 0.01 µg/L total recoverable chronic standard (protecting against buildup in fish) is below typical lab reporting limits (~0.2 µg/L). Most mercury results are therefore non-detects plotted above the standard line.
+- **Mercury exception:** the 0.01 µg/L total recoverable chronic standard is kept as the standard of record but is not charted or flagged. It protects against mercury buildup in fish and is below typical lab reporting limits (~0.2 µg/L). Charts and flags use 2 µg/L instead: the EPA drinking water MCL and Reg 31 water supply standard.
+- **Aluminum** appears in none of the Reg 35 segment tables for the Gunnison and Lower Dolores basins, so it has no adopted standard here and is shown as data only.
 - **Idarado Record of Decision zinc target** (150 µg/L dissolved; State of Colorado v. Idarado Mining Co., 1987) is shown separately for segments 3a and 3b.
 - Total phosphorus, total nitrogen, and chlorophyll *a* are not flagged. EPA ecoregional reference conditions are shown as context only.
 

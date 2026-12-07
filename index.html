@@ -571,6 +571,16 @@ a.rl:hover{opacity:.7}
   </details>
 
   <details class="gs">
+    <summary><h3>Mercury Standard</h3></summary>
+    <div class="gs-body">
+    <p>Reg 35 sets chronic mercury at <strong>0.01 µg/L total recoverable</strong> on San Miguel segments. This is the level calculated to keep mercury in fish below the 0.3 mg/kg fish tissue standard, since mercury builds up in fish over time.</p>
+    <div class="co co-blue">
+      Laboratories typically report mercury down to about 0.2 µg/L, so nearly every result is a non-detect whose reporting limit sits above the 0.01 standard. Charts therefore use <strong>2 µg/L</strong> (the EPA drinking water limit and the Reg 31 water supply standard) as a screening level, as for arsenic. The 0.01 µg/L standard of record is still listed in each site's standards panel. Fish tissue sampling is the more reliable way to assess mercury.
+    </div>
+    </div>
+  </details>
+
+  <details class="gs">
     <summary><h3>Temperature Standards</h3></summary>
     <div class="gs-body">
     <p>Each segment's Reg 35 table assigns a temperature tier (e.g. CS-I for cold streams with cutthroat or brook trout, WS-II for warm streams, CL/CLL for cold lakes). Reg 31 Table I sets each tier's seasonal values. Segments 3b and 4b have their own seasonal values listed in their Reg 35 tables.</p>
@@ -1290,6 +1300,8 @@ function renderStdInfo(stds,param){
   } else if(D.param_config[param]?.hardness_based){
     const H=stds.find(s=>s.is_hardness)?.hardness_used;
     srNote.innerHTML=H?`<p class="sr-footnote">Reference lines calculated at segment geometric mean hardness (${H} mg/L CaCO₃) per Reg 31 Table III. Per-sample exceedance flags use measured hardness from the same activity where available.</p>`:'';
+  } else if(stds.some(s=>s.type==='record')&&param.startsWith('Mercury')){
+    srNote.innerHTML=`<p class="sr-footnote">Reg 35 sets chronic mercury at 0.01 µg/L (total recoverable) on this segment, the level calculated to keep mercury in fish tissue below 0.3 mg/kg. It is well below typical laboratory reporting limits (about 0.2 µg/L), so nearly every result is a non-detect that plots above it. Charts therefore use 2 µg/L, the EPA drinking water limit and the Reg 31 water supply standard, as a screening level.</p>`;
   } else if(stds.some(s=>s.type==='record')){
     srNote.innerHTML=`<p class="sr-footnote">Reg 35 sets chronic arsenic at 0.02 µg/L (total recoverable) on this segment — the "Water + Fish" value for a 1-in-a-million lifetime cancer risk from drinking the water and eating fish from it daily. It is below what laboratories can measure and below natural background in nearly all Colorado mountain streams, and the state is revising it through 2029. Charts therefore use 10 µg/L — the EPA drinking water limit and Reg 31's attainment threshold for water supply segments — as a screening level.</p>`;
   } else if(stds.some(s=>s.type.startsWith('reg85'))){
